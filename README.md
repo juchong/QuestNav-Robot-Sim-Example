@@ -139,7 +139,7 @@ The Sim GUI auto-opens (`wpi.sim.addGui().defaultEnabled = true`). Plug in an Xb
 3. On the Quest, browse to `http://<Quest-IP>:5801` → **General** tab → set **Debug IP Override** to your dev machine's IP.
 4. Run `./gradlew simulateJava` and confirm `QuestNav/Connected = true` in the Sim GUI's NetworkTables viewer or in AdvantageScope.
 
-> Clear **Debug IP Override** before competition. It must never be set on a comp field.
+> Clear **Debug IP Override** before connecting the Quest to a real robot (and definitely before competition). With it set, the headset will keep trying to reach your dev machine instead of the roboRIO at `10.TE.AM.2`.
 
 ### Troubleshooting
 
@@ -161,11 +161,11 @@ NetworkTables topics published for AdvantageScope / Glass:
 | `Drivetrain/SimGroundTruth`   | `Pose2d`   | `DifferentialDrivetrainSim` truth |
 
 
-`SmartDashboard/QuestNav/`* also exposes `Connected`, `Tracking`, `Latency`, `Battery%`, `TrackingLostCount`, `UnreadFrames`, and `TimeSinceLastPose`. The `Field` widget shows the fused estimate plus `QuestNav Pose` and `Sim Ground Truth` field objects — compare the two to gauge fusion quality.
+`SmartDashboard/QuestNav/*` also exposes `Connected`, `Tracking`, `Latency`, `Battery%`, `TrackingLostCount`, `UnreadFrames`, and `TimeSinceLastPose`. The `Field` widget shows the fused estimate plus `QuestNav Pose` and `Sim Ground Truth` field objects — compare the two to gauge fusion quality.
 
 ## Deploying to a robot
 
-1. Set your team number in `[.wpilib/wpilib_preferences.json](.wpilib/wpilib_preferences.json)` (currently `9999`).
+1. Set your team number in [`.wpilib/wpilib_preferences.json`](.wpilib/wpilib_preferences.json) (currently `9999`).
 2. Update `ROBOT_TO_QUEST` to your actual headset mount.
 3. Re-tune `QUESTNAV_STD_DEVS` to match measured noise on your robot.
 4. `./gradlew deploy`.
@@ -177,4 +177,4 @@ NetworkTables topics published for AdvantageScope / Glass:
 
 ## License
 
-WPILib BSD — see `[WPILib-License.md](WPILib-License.md)`.
+WPILib BSD — see [`LICENSE.md`](https://github.com/wpilibsuite/allwpilib/blob/main/LICENSE.md).
